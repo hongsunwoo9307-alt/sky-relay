@@ -1,0 +1,13 @@
+Log copy. Local paths redacted and console encoding artifacts normalized.
+Starting up IntelliJ IDEA 2026.3.2 (build IU-263.9005.84) [...]one.
+Opening project 
+done.
+Initializing project [...]oaded the 'RelayChecks' profile from the file '<home>\SkyRelayOrbital\audit\RelayChecks.xml'
+done.
+Inspecting with the 'RelayChecks' profile
+
+Detected 0 package.json files under the project to install dependencies
+The JDK is not configured properly for this project. Inspection cannot proceed.
+Relay21 not found
+Cannot configure project to run inspections
+

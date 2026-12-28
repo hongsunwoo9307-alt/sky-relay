@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>29</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>37</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>29</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>51</offset>
+  <length>1</length>
+</problem>
+</problems>

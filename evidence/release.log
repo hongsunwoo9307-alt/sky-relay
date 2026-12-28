@@ -1,0 +1,20 @@
+Log copy. Local paths redacted and console encoding artifacts normalized.
+Starting up IntelliJ IDEA 2026.3.2 (build IU-263.9005.84) [...]one.
+Opening project 
+done.
+Initializing project [...]oaded the 'WebChecks' profile from the file '<home>\SkyRelayOrbital\audit\WebChecks.xml'
+done.
+Inspecting with the 'WebChecks' profile
+
+Detected 0 package.json files under the project to install dependencies
+Scanning scope 
+Processing project usages in  src\OrbitalRelay.html
+Processing project usages in  src\engine.js
+Processing project usages in  Relay.iml
+Processing project usages in  .idea\modules.xml
+Analyzing code in  src\engine.js
+Analyzing code in  src\OrbitalRelay.html
+
+Done.
+
+

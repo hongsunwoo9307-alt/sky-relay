@@ -1,0 +1,47 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>20</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable or type module</description>
+  <highlighted_element>module</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>20</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable or type module</description>
+  <highlighted_element>module</highlighted_element>
+  <language>JavaScript</language>
+  <offset>34</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>30</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable or type module</description>
+  <highlighted_element>module</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>30</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable or type module</description>
+  <highlighted_element>module</highlighted_element>
+  <language>JavaScript</language>
+  <offset>31</offset>
+  <length>6</length>
+</problem>
+</problems>

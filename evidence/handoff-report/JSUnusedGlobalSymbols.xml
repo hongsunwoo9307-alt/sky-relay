@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>20</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property judge</description>
+  <highlighted_element>judge</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>50</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/engine.js</file>
+  <line>20</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/engine.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property route</description>
+  <highlighted_element>route</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>56</offset>
+  <length>5</length>
+</problem>
+</problems>

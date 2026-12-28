@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>4</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssReplaceWithShorthandSafely" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Properties may be safely replaced with a shorthand</problem_class>
+  <description>Properties may be safely replaced with 'background' shorthand</description>
+  <highlighted_element>background:#04091b</highlighted_element>
+  <language>CSS</language>
+  <offset>38</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>4</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssReplaceWithShorthandSafely" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Properties may be safely replaced with a shorthand</problem_class>
+  <description>Properties may be safely replaced with 'background' shorthand</description>
+  <highlighted_element>background-image:radial-gradient(ellipse at 32% 48%,#14366e88,transparent 53%),radial-gradient(circl...</highlighted_element>
+  <language>CSS</language>
+  <offset>141</offset>
+  <length>138</length>
+</problem>
+</problems>

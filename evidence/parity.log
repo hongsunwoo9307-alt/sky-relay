@@ -1,0 +1,5 @@
+PASS incoming -150 | +80 => -70 | +84 => -66 | +85 => 0 | -80 => -150
+
+PASS phase grid 864316096 | 10000 simulated turns | 688 full skies
+PASS 2 runs, 1153 points, 1038 ms stabilized
+PASS 272483 Java vs inline JS decisions b642a4ddfd1719bb3da4a2b30730774e6997c556767e53e1a0efd47400983307

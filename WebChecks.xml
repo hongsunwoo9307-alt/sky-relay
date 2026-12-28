@@ -1,0 +1,11 @@
+<profile version="1.0"><option name="myName" value="WebChecks"/><inspection_tool class="JSUnusedLocalSymbols" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSUnresolvedReference" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSUnnecessarySemicolon" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSValidateTypes" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="HtmlUnknownAttribute" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="CssUnusedSymbol" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="HtmlPresentationalElement" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="HtmlRequiredAltAttribute" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSUnnecessaryParentheses" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSUnfilteredForInLoop" enabled="true" level="WARNING" enabled_by_default="true"/>
+<inspection_tool class="JSUndeclaredVariable" enabled="true" level="WARNING" enabled_by_default="true"/></profile>

@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>4</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssInvalidPropertyValue" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Invalid property value</problem_class>
+  <description>Mismatched property value &lt;bg-image&gt;(&amp;lt;bg-image&amp;gt;#)</description>
+  <highlighted_element>#04091b</highlighted_element>
+  <language>CSS</language>
+  <offset>260</offset>
+  <length>8</length>
+</problem>
+</problems>

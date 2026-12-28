@@ -1,0 +1,38 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>11</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector lit is never used</description>
+  <highlighted_element>.lit</highlighted_element>
+  <language>CSS</language>
+  <offset>245</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>11</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector pending is never used</description>
+  <highlighted_element>.pending</highlighted_element>
+  <language>CSS</language>
+  <offset>290</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/OrbitalRelay.html</file>
+  <line>11</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/OrbitalRelay.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector active is never used</description>
+  <highlighted_element>.active</highlighted_element>
+  <language>CSS</language>
+  <offset>339</offset>
+  <length>7</length>
+</problem></problems>

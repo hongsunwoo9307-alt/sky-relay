@@ -1,0 +1,69 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>205</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>42</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>205</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>47</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>86</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>i</highlighted_element>
+  <language>XML</language>
+  <offset>23</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>86</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>i</highlighted_element>
+  <language>XML</language>
+  <offset>31</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>86</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>44</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/index.html</file>
+  <line>86</line>
+  <module>Relay</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/index.html" />
+  <problem_class id="HtmlPresentationalElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Presentational tag</problem_class>
+  <description>Presentational tag #loc</description>
+  <highlighted_element>b</highlighted_element>
+  <language>XML</language>
+  <offset>52</offset>
+  <length>1</length>
+</problem>
+</problems>
