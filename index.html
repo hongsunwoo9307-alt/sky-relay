@@ -1,0 +1,302 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Relay • Orbital Resonance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f0f6ff;font:16px system-ui;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 32% 48%,#14366e88,transparent 53%),radial-gradient(circle at 98% 4%,#43195355,transparent 42%) #04091b}
+main{width:min(1060px,94vw);padding:18px 0}header,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer,.tag{font:bold 12px monospace;letter-spacing:2px;text-transform:uppercase;color:#9db7dd}strong{color:#58f4df}
+h1{margin:0;font:italic 1000 clamp(40px,6vw,79px)/1 Arial;letter-spacing:-.07em}em{color:#66d9ff}header{padding-bottom:15px;border-bottom:1px solid #223655}section{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:center;padding:20px 0}
+#stage{background:radial-gradient(circle at 50% 50%,#1e51915c,#04132a70 72%);border:1px solid #304967;position:relative;border-radius:30px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none}
+svg{display:block;width:100%;height:min(60vh,565px)}#badge,#index{position:absolute;top:20px;left:19px}#index{left:auto;right:16px}#cta{display:block;width:94%;margin:0 auto 15px;border:0;border-radius:16px;padding:15px;font:800 18px system-ui;background:#70f5dd;color:#02182b;cursor:pointer;touch-action:manipulation}
+#cta:focus-visible{outline:3px solid white}body.play #cta{background:#173762;color:#e6f9ff}body.play #stage{border-color:#59bfeb}
+h2{font-size:clamp(24px,3vw,39px);letter-spacing:-1px;line-height:1.05;margin:10px 0}p{margin:8px 0 18px;line-height:1.45;color:#b9cbe6}
+.card{border-top:1px solid #2e476e;padding:18px 0 0;margin-top:22px}#cells{display:flex;gap:5px;margin:13px 0}#cells span{flex:1;padding:10px 0;text-align:center;font:bold 15px monospace;border-radius:8px;background:#1a3151;color:#99bbdc}#score{font:bold 28px monospace;color:#ffdf91}#link{font:bold 15px monospace;color:#ffb7df}#export{color:#b2c8e6;background:transparent;border:1px solid #445a81;border-radius:10px;padding:9px}footer{letter-spacing:1px}#note{font-size:14px}
+#moving{filter:drop-shadow(0 0 8px #ffd16a)}#curve{transition:d .45s ease}body.idle section{grid-template-columns:1.85fr 1fr}body.idle #stage{box-shadow:0 0 55px #15488350}body.idle #title{color:#76fce5;font-size:clamp(36px,4.8vw,66px)}body.idle svg{height:min(68vh,650px)}
+@media(max-width:740px){section,body.idle section{grid-template-columns:1fr;gap:12px;padding:10px 0}main{width:94vw;padding:10px 0}header{padding-bottom:8px}.tag,header,footer{font-size:10px;letter-spacing:1px}header span{max-width:113px;text-align:right}svg,body.idle svg{height:min(88vw,43svh)}#cta{font-size:16px;margin-bottom:10px;padding:12px}#badge,#index{top:10px}h2,body.idle #title{font-size:25px;margin:5px 0}p{font-size:14px;margin:5px 0 9px}.card{padding-top:9px;margin-top:9px}#cells{margin:7px 0}#score{font-size:21px}#stage{border-radius:20px}#note{font-size:12px}footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#curve{transition:none}}
+@media(max-width:380px){
+ h1{font-size:30px;white-space:nowrap}header span{font-size:8px}
+ svg,body.idle svg{height:min(88vw,40svh)}
+ #cells span{padding:5px 0}
+ #cta{padding:10px 3px}
+ #link{font-size:13px}
+}
+#gate{filter:drop-shadow(0 0 7px #63ffda)}
+#hint{display:none}
+body[data-cue] aside .card:last-child{display:none}
+@media(max-width:740px){body{align-items:start}}
+body[data-cue] #title{color:#e9f7ff;font-size:clamp(20px,2vw,27px);line-height:1.15;text-wrap:balance}
+body[data-cue] #badge{color:#75f6da}
+body[data-cue] #stage{border-color:#397b88}
+body[data-cue] #hint{display:block;font:700 13px monospace;letter-spacing:2px;color:#79f6dd;text-transform:uppercase}
+body[data-cue] .card{border:0;padding:0;margin-top:18px}
+body[data-cue] #cells span{font-size:0;padding:0;height:8px}
+body[data-cue] #cells [aria-current]{outline-offset:3px}
+body[data-cue] #cta{font-size:16px}
+@media(max-width:740px){body[data-cue] #title{font-size:clamp(17px,5.5vw,22px)}body[data-cue] .card{margin-top:12px}}
+#cells span[data-kind="fixed"]{background:#5af1d4;color:#06283b}
+#cells span[data-kind="echo"]{background:#eea1d5;color:#461732}
+#cells span[aria-current="step"]{outline:2px solid #ffe293}
+
+#lesson{display:none;text-align:center;padding:clamp(14px,3vw,38px) 5%;word-break:keep-all}
+body[data-lesson] section{display:block;max-width:760px;margin:auto}
+body[data-lesson] :is(aside,#stage>svg,#badge,#index,#waves){display:none}
+body[data-lesson] #lesson{display:block}
+#lesson h2{font-size:clamp(23px,4vw,40px);margin:8px 0 14px}
+#stars{display:flex;justify-content:space-evenly;font-size:clamp(24px,6.2vw,43px);color:#839dbf;line-height:1.2}
+#stars b{color:#70f5dd;text-shadow:0 0 14px #55ffdf88}
+#lesson p{margin:9px 0 16px;color:#d1e4ff;font-size:clamp(14px,2vw,18px)}
+#example{border:1px dashed #497399;border-radius:18px;background:#061029;padding:13px 0}
+#example svg{height:auto;width:min(100%,400px,53vh);margin:auto}
+#example strong{font-size:clamp(15px,2.5vw,23px);color:white}
+#example i{color:#ffda76;font-style:normal}
+#example b{color:#70f5dd}
+#demoBall{animation:travel 2s infinite linear;filter:drop-shadow(0 0 5px #ffc552)}
+#pop,#shine{animation:light 2s infinite}
+#shine{animation-delay:.13s;filter:drop-shadow(0 0 7px #66f7dc)}
+@keyframes travel{0%{transform:rotate(-100deg)}50%,100%{transform:rotate(0)}}
+@keyframes light{0%,49%,98%,100%{opacity:0}51%,90%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#demoBall,#shine,#pop{animation:none}}
+#lesson small{color:#9cc7ed;font-weight:700;letter-spacing:2px}
+body[data-lesson] #cta{width:90%;margin-bottom:5%}
+body[data-lesson] footer{justify-content:center}
+body.play #stage #cta{background:#70f5dd;color:#02182b}
+@media(max-width:420px){#lesson h2{font-size:21px}#lesson p{font-size:13px}#lesson{padding:20px 4%}header span{font-size:9px}}
+</style>
+<main><header><h1>SKY <em>RELAY</em></h1><span>Orbital resonance<br><strong>Fan station 09</strong></span></header>
+<section><div id="stage"><span class="tag" id="badge">LOCAL RELAY</span><span class="tag" id="index"></span>
+<svg viewBox="-250 -250 500 500" aria-label="Nine-star orbit. The gold spark moves toward the marked gate.">
+<defs><radialGradient id="halo"><stop stop-color="#36bfff" stop-opacity=".27"/><stop offset="1" stop-color="#00aaff" stop-opacity="0"/></radialGradient></defs>
+<g id="dust"></g><circle r="210" fill="url(#halo)"/>
+<g fill="none" stroke="#466891" stroke-width="1"><circle r="216" stroke-dasharray="1 8"/><circle r="185" stroke-dasharray="3 6"/><circle r="147" stroke-dasharray="1 5"/><ellipse rx="228" ry="90" transform="rotate(-26)" opacity=".42"/><ellipse rx="228" ry="90" transform="rotate(26)" opacity=".42"/></g>
+<path id="curve" fill="none" stroke="#69d9ff" stroke-width="2.5"/><g id="nodes"></g>
+<g id="gate" fill="none" stroke-width="5" stroke="#74ffe3"><circle r="21"/></g>
+<circle id="moving" r="10" fill="#ffda76" stroke="#fff8c9" stroke-width="3"/>
+<g text-anchor="middle" fill="#effbff" font-family="system-ui" font-weight="800"><text id="big" y="9" font-size="45"></text><text id="small" y="35" font-size="13" fill="#93d9f5" letter-spacing="2"></text></g>
+</svg><div id="lesson">
+<small id="who"></small><h2 id="goal"></h2>
+<div id="stars" aria-hidden="true"></div><p id="bridge"></p>
+<div id="example"><small>Example · repeats</small>
+<svg viewBox="0 0 320 122" aria-hidden="true">
+<path d="M27 104 A74 74 0 0 1 145 39" fill="none" stroke="#559ed0" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="100" cy="16" r="14" fill="none" stroke="#70f5dd" stroke-width="3" transform="translate(0 14)"/>
+<g transform="translate(100 104)"><g id="demoBall"><circle cy="-74" r="8" fill="#ffda76"/></g></g>
+<g id="pop"><circle cx="100" cy="30" r="22" stroke="#fff" fill="none"/><text x="100" y="84" text-anchor="middle" fill="#ffdb80" font-size="21" font-weight="900">Tap!</text></g>
+<path d="M167 59H204L196 51M204 59L196 67" stroke="#a4c2ed" stroke-width="3" fill="none"/>
+<path id="outline" d="M259 25L269 47L294 50L275 67L280 92L259 80L237 92L242 67L223 50L249 47Z" stroke="#74b4cc" stroke-width="2" fill="none"/>
+<path id="shine" d="M259 25L269 47L294 50L275 67L280 92L259 80L237 92L242 67L223 50L249 47Z" fill="#70f5dd"/></svg>
+<strong>Tap once when <i>gold</i> hits the <b>ring</b>.</strong></div></div><button id="cta">Start relay →</button></div>
+<aside><div id="hint"></div><div class="tag" id="turn"></div><h2 aria-live="polite" id="title"></h2><p id="help"></p>
+<div class="card"><div class="pair"><span style="font-weight:700">Team stars</span><strong id="count"></strong></div><div id="cells"></div><div id="link"></div><p id="note"></p></div>
+<div class="card"><div class="pair"><span class="tag">Your score</span><span id="score"></span></div><p id="best"></p></div>
+</aside></section><footer><span>Tap the sky or press Space</span><button id="export" hidden>Local CSV ↓</button><span id="waves"></span></footer></main>
+<script>'use strict'
+function judge(target, lane, ms) {
+  if (lane === null) return {label:'Miss',points:0}
+  if (target !== lane) return {label:'Wrong lane',points:0}
+  const d = Math.abs(ms - 1400)
+  if (d > 260) return {label:ms < 1400 ? 'Early':'Late',points:0}
+  return {label:d <= 65 ? 'Perfect' : ms < 1400 ? 'Early':'Late',
+          points:100-Math.round(d*80/260)}
+}
+
+
+// null = untouched, zero = locked, signed integer = residual phase in ms.
+function resolvePhase(old,d){
+  if(old===0 || d===null || Math.abs(d)>260)return old
+  if(old===null)return Math.abs(d)<=65?0:d
+  const sum=old+d
+  if(Math.abs(sum)>=Math.abs(old))return old
+  return Math.abs(sum)<=65?0:sum
+}
+
+</script><script>'use strict'
+const el=id=>document.getElementById(id), txt=(id,v)=>el(id).textContent=v
+const tau=Math.PI*2,step=tau/9
+const point=(angle,r=185)=>[Math.sin(angle)*r,-Math.cos(angle)*r]
+function put(id,p){el(id).setAttribute('transform','translate('+p.join(' ')+')')}
+let sky=Array(9).fill(null),source=Array(9).fill(0),turn=0,completed=0,rows=[],run=[],base
+let mode='ready',i=0,origin,scored,points=0,joins=0,gain=0,lit=0,link='',idle,raf
+let board=[],day=''
+function scores(){
+ const key='skyRelay.first5.'+new Date().toDateString()
+ if(key===day)return
+ day=key;board=[]
+ try{board=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Number.isInteger(x)&&x>=0&&x<=900).slice(0,5)}catch{}
+}
+const signed=v=>(v>0?'+':'')+v
+const locked=()=>sky.filter(x=>x===0).length
+const pending=()=>sky.filter(x=>x!==null&&x!==0).length
+el('dust').innerHTML=Array.from({length:165},(_,j)=>'<circle cx="'+(j*197%501-250)+'" cy="'+(j*j*71%493-246)+'" r="'+(j%7===0?1.4:.65)+'" fill="#b2e1ff" opacity="'+(.2+(j%5)*.12)+'"/>').join('')
+function radius(j,v){return 185+v*(.105+.045*Math.cos(j*step*3))}
+function pos(j){
+ const v=sky[j]||0
+ return point(j*step+v*.00087,radius(j,v))
+}
+function draw(){
+ const positions=sky.map((_,j)=>pos(j))
+ let path='M'+positions[0]
+ for(let j=0;j<9;j++){
+  const p=k=>positions[(k+9)%9]
+  const handle=(a,b,c)=>p(a).map((v,k)=>v+(p(b)[k]-p(c)[k])/6)
+  path+=' C'+handle(j,j+1,j-1)+' '+handle(j+1,j,j+2)+' '+p(j+1)
+ }
+ el('curve').setAttribute('d',path+'Z')
+ el('nodes').innerHTML=sky.map((v,j)=>{
+   const c=v===0?'#61f9d7':v===null?'#a5defb':'#ff94d1'
+   return '<g transform="translate('+positions[j]+')"><circle r="15" fill="'+c+'" opacity=".16"/><path fill="'+c+'" d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z"/></g>'
+ }).join('')
+ txt('count',locked()+' / 9 locked')
+ el('cells').replaceChildren(...sky.map((v,j)=>{
+   const cell=document.createElement('span')
+   cell.dataset.kind=v===0?'fixed':v===null?'open':'echo'
+   if((mode==='play'?i:firstRepair())===j)cell.setAttribute('aria-current','step')
+   cell.textContent=v===0?'\u2713':v===null?j+1:v<0?'\u2212':'+'
+   return cell
+ }))
+ txt('score',String(points).padStart(3,'0')+' / 900')
+ txt('best',board.length?'Today’s best   ·   '+board.join('   /   '):'No scores yet on this device.')
+ txt('waves',completed+(completed===1?' sky closed':' skies closed'))
+ txt('turn',mode==='play'?'Run '+turn+'   /   Star '+(i+1):'Station 09   /   '+turn+' runs this sky')
+ txt('badge',mode==='play'?'LIVE   /   '+(i+1)+' OF 9':mode==='idle'?'SPECTATOR':'LOCAL RELAY')
+ txt('index',pending()+' echoes')
+}
+function firstRepair(){return sky.findIndex(v=>v!==null && v!==0)}
+let rehearsal=0,fold=0
+const details=['index','turn','note','link','best','waves','count','help']
+function clearCue(){
+ details.forEach(id=>el(id).hidden=false)
+ clearTimeout(fold)
+ cancelAnimationFrame(rehearsal)
+ document.body.removeAttribute('data-cue')
+ el('cta').removeAttribute('aria-label')
+}
+function cue(j,preview){
+ const d=sky[j]||0
+ details.forEach(id=>el(id).hidden=true)
+ document.body.setAttribute('data-cue',preview?'preview':'live')
+ txt('hint',(i+1)+' / 9  ·  '+(d?'Repair a near miss':'Team stars: '+locked()+''))
+ txt('title','Tap once when gold hits the ring.')
+ txt('big','');txt('small','')
+ txt('badge',preview?'Preview':d?'Repair':'Live')
+ txt('cta',preview?'Start relay':'Tap here')
+ const detail=d?' Repair star '+(j+1)+'. Aim '+Math.abs(d)+' milliseconds '+(d<0?'later':'earlier')+'.':''
+ el('cta').setAttribute('aria-label',(preview?'Start relay. ':'')+'Tap when gold hits the ring.'+detail)
+ if(!preview)return
+ put('gate',pos(j))
+ el('gate').style.display=el('moving').style.display=''
+ const a=j*step+d*.00087,r=radius(j,d)
+ const start=performance.now()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function sample(now){
+   const t=(now-start)%1500
+   // Show the final 550 ms of the real clockwise pass, then hold the match.
+   const left=reduced?0:Math.max(0,550-t*.5)
+   put('moving',point(a-left*.0023,r))
+   if(!reduced)rehearsal=requestAnimationFrame(sample)
+ }
+ sample(start)
+}
+
+function handoff(){
+ clearCue()
+ document.body.dataset.lesson='yes'
+ const n=locked(),fresh=n===9||!turn
+ txt('who',n===9?'All 9 stars lit!':turn?'Stars passed on: '+n+' / 9':'First turn')
+ txt('goal',fresh?'Light 9 stars together':'Stars left to light: '+(9-n)+'')
+ el('stars').innerHTML=sky.map(v=>v===0?'<b>★</b>':'<span>☆</span>').join('')
+ txt('bridge',n===9?'Start a fresh sky on the next turn.':pending()?'The last player’s near misses shift your rings.':turn?'Lit stars stay on for the next player.':'The next player can light the stars you miss.')
+ txt('cta',fresh?'Start · 20 seconds':'Continue · 20 seconds')
+ el('cta').setAttribute('aria-label',el('cta').textContent+'. Tap once per star when gold hits the ring.')
+}
+function scene(next){delete document.body.dataset.lesson;clearCue();el('big').setAttribute('font-size','44');el('gate').style.display=el('moving').style.display=next==='result'?'none':'';document.body.className=mode=next}
+function standby(){
+ scene('idle');points=0;draw();txt('big',locked()+' / 9');txt('small','LOCKED STARS')
+ txt('title',locked()===9?'Sky complete!':pending()?'Finish their orbit.':'Light the sky.')
+ txt('help','Tap when gold enters the ring. Nine shots, one shared constellation.')
+ txt('link',pending()?pending()+' timing offsets waiting':'Nine stars • One booth')
+ txt('note','A near miss changes the next player’s target. Take turns to bring the stars back into orbit.')
+ txt('cta',locked()===9?'Start a new sky →':'Join the relay →')
+ put('gate',pos(0));put('moving',point(-.38));handoff()
+}
+function ready(){
+ scores();standby();scene('ready');draw();handoff();idle=setTimeout(standby,5000)
+}
+function begin(){
+ clearTimeout(idle);scores()
+ base={sky:[...sky],source:[...source],turn,completed}
+ if(locked()===9){sky.fill(null);source.fill(0);turn=0}
+ turn++;run=[];i=points=joins=gain=lit=0;link='';scene('play')
+ next(performance.now());raf=requestAnimationFrame(frame)
+}
+function next(now){
+ el('big').setAttribute('font-size','44');origin=now;scored=false;draw()
+ put('gate',pos(i));put('moving',spark(0))
+ cue(i,false)
+}
+function spark(ms){
+ const v=sky[i]||0
+ return point(i*step+v*.00087+(ms-1400+v)*.0023,radius(i,v))
+}
+function tap(now,timeout=false){
+ if(scored||mode!=='play')return
+ scored=true
+ const d=timeout?999:Math.min(998,Math.round(now-origin)-1400)
+ const old=sky[i],prior=source[i],after=resolvePhase(old,d)
+ const r=judge(0,0,1400+d)
+ points+=r.points
+ let label=timeout?'Miss':r.label
+ if(old!==after){
+   if(after===0)lit++
+   if(old!==null){
+     const saved=Math.abs(old)-Math.abs(after)
+     gain+=saved;joins++;label=after===0?'Linked':'Closer'
+     link='Run '+prior+' → '+turn+'   ·   '+signed(old)+' ms → '+signed(after)+' ms'
+     txt('link',link)
+   }else label=after===0?'Locked':'Echo left'
+   sky[i]=after;source[i]=turn
+ }else if(old&&r.points)label='Held'
+ run.push([turn,i+1,old??999,d,after??999,r.points,prior])
+ draw();put('gate',pos(i));el('big').setAttribute('font-size',label.length>6?'29':'44');txt('big',({Locked:'Lit!',Linked:'Lit!',Closer:'Closer',Miss:'Miss','Echo left':'Echo left',Held:'Held'})[label]||label);txt('small','');txt('cta','Next star…')
+}
+function finish(){
+ scene('result');rows.push(...run);rows=rows.slice(-900);el('export').hidden=false
+ if(locked()===9)completed++
+ scores();board=[...board,points].sort((a,b)=>b-a).slice(0,5)
+ try{localStorage.setItem(day,JSON.stringify(board))}catch{}
+ draw();txt('big','+'+lit);txt('small','STARS LOCKED')
+ txt('title',locked()===9?'All 9 stars lit!':'Team stars '+locked()+' / 9')
+ txt('turn','Your turn')
+ txt('help','New stars: '+lit+' · Echoes improved: '+joins+'')
+ txt('link',link||'')
+ txt('note','Team correction: '+gain+' ms · Your score follows the original beat.')
+ txt('cta',locked()===9?'Start a new sky':'Next player')
+ fold=setTimeout(()=>{draw();handoff()},3500)
+ idle=setTimeout(standby,5000)
+}
+function frame(now){
+ if(mode!=='play')return
+ const ms=now-origin
+ if(!scored)put('moving',spark(ms))
+ if(ms>=1900)tap(now,true)
+ if(ms>=2200){if(++i===9){finish();return}next(now)}
+ raf=requestAnimationFrame(frame)
+}
+function action(){if(mode==='play')tap(performance.now());else begin()}
+el('stage').onpointerdown=e=>{if(e.isPrimary&&e.button===0)action()}
+el('cta').onclick=e=>{if(e.detail===0)action()}
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&e.target!==el('export')){e.preventDefault();if(!e.repeat)action()}
+})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&mode==='play'){
+   cancelAnimationFrame(raf);({sky,source,turn,completed}=base);ready()
+ }
+})
+function csv(){return ['turn,star,from_ms,tap_ms,to_ms,points,source_turn',...rows.map(r=>r.join(','))].join('\n')}
+el('export').onclick=()=>{
+ el('export').blur()
+ const url=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}))
+ const a=document.createElement('a');a.href=url;a.download='sky-relay.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+ready()
+</script></html>
